@@ -12,8 +12,8 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: { default: HOLDING ? `${site.name} | Public consultation` : site.name, template: `%s | ${site.name}` },
   description: HOLDING
-    ? 'Gleeson Land is preparing early proposals for up to 200 new homes on land south of Stoke Hammond. Come and meet the project team on Tuesday 3 November 2026.'
-    : 'Early proposals from Gleeson Land for up to 200 new homes on land south of Stoke Hammond. See the plans and have your say.',
+    ? `Gleeson Land is preparing early proposals for new homes on land east of Waltham Road. Come and meet the project team${site.exhibition.date ? ` on ${site.exhibition.date}` : ''}.`
+    : 'Early proposals from Gleeson Land for new homes on land east of Waltham Road. See the plans and have your say.',
   icons: { icon: '/assets/logo.png' },
 };
 

@@ -1,14 +1,15 @@
 import Link from 'next/link';
 import { Icon } from '@/components/ds/Icon';
+import { Tbc } from '@/components/Tbc';
 import { site } from '@/content/site.config';
 
 /** "Come and meet the project team" details box. */
 export function ExhibitionBox() {
   const ex = site.exhibition;
   const rows: [string, string, React.ReactNode][] = [
-    ['calendar', 'Date', <strong key="d">{ex.date}</strong>],
-    ['clock', 'Times', ex.sessions.map((s) => <div key={s}>{s}</div>)],
-    ['map-pin', 'Venue', ex.venue],
+    ['calendar', 'Date', <strong key="d">{ex.date ?? <Tbc>EXHIBITION DATE</Tbc>}</strong>],
+    ['clock', 'Times', ex.sessions.length ? ex.sessions.map((s) => <div key={s}>{s}</div>) : <Tbc>SESSION TIMES</Tbc>],
+    ['map-pin', 'Venue', ex.venue ?? <Tbc>VENUE AND ADDRESS</Tbc>],
   ];
   return (
     <div id="exhibition" style={{ scrollMarginTop: 110, background: '#fff', color: 'var(--gl-forest-900)', borderTop: '3px solid var(--gl-green-500)', padding: 'clamp(20px, 3vw, 32px)', display: 'grid', gap: 18, maxWidth: 760 }}>

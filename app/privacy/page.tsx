@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
-import { PageHeader, Prose, Section } from '@/components/consult/Sections';
+import { Council, EmailLink, PageHeader, Prose, Section } from '@/components/consult/Sections';
+import { site } from '@/content/site.config';
 
 export const metadata: Metadata = { title: 'Privacy notice' };
 
 export default function PrivacyPage() {
   return (
     <>
-      <PageHeader title="Privacy notice" lede="Land south of Stoke Hammond, west of Leighton Road" />
+      <PageHeader title="Privacy notice" lede={site.name} />
       <Section narrow>
         <Prose>
           <h2>Who is running this consultation</h2>
@@ -23,7 +24,7 @@ export default function PrivacyPage() {
           <h2>How we use it</h2>
           <ul>
             <li>To understand and report what people think of the proposals</li>
-            <li>To tell Buckinghamshire Council, as part of a planning application, what people said and how we considered it. We share aggregated insights only. No personal data will be shared as part of this process</li>
+            <li>To tell <Council />, as part of a planning application, what people said and how we considered it. We share aggregated insights only. No personal data will be shared as part of this process</li>
             <li>If you tick &ldquo;Yes&rdquo; to updates, to send you emails about this project, and nothing unrelated</li>
             <li>To reply to any questions you send us</li>
           </ul>
@@ -36,7 +37,7 @@ export default function PrivacyPage() {
 
           <h2>Stopping updates and your rights</h2>
           <p>You can choose to stop receiving updates from us at any time by emailing <a href="mailto:opt-out@devcomms.co.uk">opt-out@devcomms.co.uk</a> or calling <a href="tel:01296678320">01296 678320</a>.</p>
-          <p>You can also ask to see the information we hold about you, correct it, have it deleted, or object to how it is used. To do this, email <a href="mailto:leightonroad@devcomms.co.uk">leightonroad@devcomms.co.uk</a>.</p>
+          <p>You can also ask to see the information we hold about you, correct it, have it deleted, or object to how it is used. To do this, email <EmailLink />.</p>
 
           <h2>Complaints</h2>
           <p>If you are unhappy with how your information has been handled, please tell us first. You can also complain to the Information Commissioner&rsquo;s Office at <a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a> or on <a href="tel:03031231113">0303 123 1113</a>.</p>

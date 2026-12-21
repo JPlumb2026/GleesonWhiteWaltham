@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Icon } from '@/components/ds/Icon';
-import { ClosingDate, EmailLink, PhoneLine } from '@/components/consult/Sections';
+import { ClosingDate, Council, EmailLink, PhoneLine } from '@/components/consult/Sections';
+import { ImagePlaceholder } from '@/components/Tbc';
 import { NAV } from '@/content/nav';
 import { HOLDING, isClosed, site } from '@/content/site.config';
 
@@ -29,7 +30,7 @@ export function ConsultFooter() {
       <div style={{ display: 'flex', flexWrap: 'wrap' }}>
         <div className="on-dark" style={{ flex: '2 1 560px', background: 'var(--gl-forest-900)', color: '#fff', padding: 'clamp(36px,4.5vw,56px) clamp(24px,4.5vw,56px)', display: 'grid', gap: 28, alignContent: 'start' }}>
           <p style={{ fontSize: 16, lineHeight: 1.6, maxWidth: 640 }}>
-            This website and the consultation are run by DevComms on behalf of Gleeson Land. No planning application has been submitted. Any application would be decided by Buckinghamshire Council.
+            This website and the consultation are run by DevComms on behalf of Gleeson Land. No planning application has been submitted. Any application would be decided by <Council />.
           </p>
           <div style={{ display: 'grid', gap: 8, fontSize: 15 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><Icon name="mail" size={16} color="var(--gl-mint-500)" /><span style={{ overflowWrap: 'anywhere' }}>Email: <EmailLink /></span></div>
@@ -54,8 +55,9 @@ export function ConsultFooter() {
         </Link>
       </div>
       <div style={{ background: '#629353', padding: '18px clamp(16px, 3vw, 32px)' }}>
-        <img src="/consultation/team-logos.webp" width={2000} height={113} style={{ display: 'block', width: '100%', height: 'auto' }}
-          alt="The project team: Nexus Planning, Stantec, Mayer Brown, Aspect Ecology, Tyler Grange, SLR, Markides Associates and DevComms" />
+        {/* Replace with the team logo strip from the boards handoff, e.g.
+            <img src="/consultation/team-logos.webp" width={…} height={…} style={{ display: 'block', width: '100%', height: 'auto' }} alt="The project team: …" /> */}
+        <ImagePlaceholder label="TEAM LOGO STRIP" alt="The project team: list every organisation shown" ratio="auto" />
       </div>
       <div style={{ fontSize: 12, color: 'var(--gl-forest-900)', paddingTop: 10 }}>
         © {new Date().getFullYear()} All rights reserved. Design by <a href="https://www.devcomms.co.uk/" target="_blank" rel="noopener" style={{ color: 'inherit' }}>DevComms</a>.

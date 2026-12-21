@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Icon } from '@/components/ds/Icon';
 import { Tbc } from '@/components/Tbc';
 import { formatDate, isClosed, site } from '@/content/site.config';
@@ -16,11 +16,13 @@ export function PageHeader({ title, lede }: { title: string; lede?: ReactNode })
   );
 }
 
-/** Site name with the village picked out in mint, e.g. "Land south of *Stoke Hammond*". */
-export function NameWithVillage() {
-  const i = site.name.indexOf(site.village);
-  if (i < 0) return <>{site.name}, <span style={{ color: 'var(--gl-mint-500)' }}>{site.village}</span></>;
-  return <>{site.name.slice(0, i)}<span style={{ color: 'var(--gl-mint-500)' }}>{site.village}</span>{site.name.slice(i + site.village.length)}</>;
+/** Site name with the highlight picked out in mint, e.g. "Land east of *Waltham Road*". */
+export function NameWithHighlight() {
+  const { name, highlight: h } = site;
+  const mint = <span style={{ color: 'var(--gl-mint-500)' }}>{h}</span>;
+  const i = name.indexOf(h);
+  if (i < 0) return <>{name}, {mint}</>;
+  return <>{name.slice(0, i)}{mint}{name.slice(i + h.length)}</>;
 }
 
 /** Tiles with a green top rule and a mint icon square (contact details, exhibition info). */
@@ -77,16 +79,36 @@ export function ClosingDate() {
   return site.closesAt ? <>{formatDate(site.closesAt)}</> : <Tbc>CLOSING DATE</Tbc>;
 }
 
-export function PhoneLine() {
-  return <a href={`tel:${site.contact.phone.replace(/\s/g, '')}`}>{site.contact.phone}</a>;
+export function PhoneLine({ style }: { style?: CSSProperties }) {
+  const { phone } = site.contact;
+  return phone ? <a href={`tel:${phone.replace(/\s/g, '')}`} style={style}>{phone}</a> : <Tbc>PHONE NUMBER</Tbc>;
 }
 
 export function FreepostAddress() {
-  return <>{site.contact.freepost}</>;
+  return site.contact.freepost ? <>{site.contact.freepost}</> : <Tbc>FREEPOST ADDRESS</Tbc>;
 }
 
-export function EmailLink() {
-  return <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>;
+export function EmailLink({ style }: { style?: CSSProperties }) {
+  const { email } = site.contact;
+  return email ? <a href={`mailto:${email}`} style={style}>{email}</a> : <Tbc>PROJECT EMAIL</Tbc>;
+}
+
+/** The deciding council, e.g. "the Royal Borough of Windsor and Maidenhead". Capitalised at the start of a sentence. */
+export function Council({ start }: { start?: boolean }) {
+  if (!site.council) return <Tbc>COUNCIL</Tbc>;
+  return <>{start ? site.council.charAt(0).toUpperCase() + site.council.slice(1) : site.council}</>;
+}
+
+export function OpensAt() {
+  return site.opens ? <>{site.opens}</> : <Tbc>OPENING DATE AND TIME</Tbc>;
+}
+
+export function ClosesAt() {
+  return site.closes ? <>{site.closes}</> : <Tbc>CLOSING DATE AND TIME</Tbc>;
+}
+
+export function LocationLine() {
+  return site.locationLine ? <>{site.locationLine}</> : <Tbc>LOCATION LINE</Tbc>;
 }
 
 /** Simple data table (project team, design steps, timeline). First column is the row header. */
@@ -108,8 +130,8 @@ export function ConsultationDates() {
     <div className="dates-band">
       <Icon name="calendar" size={22} color="var(--gl-forest-900)" />
       {isClosed()
-        ? <p>The consultation ran from <strong>{site.opens}</strong> to <strong>{site.closes}</strong>, and has now closed.</p>
-        : <p>Consultation opens <strong>{site.opens}</strong> and closes <strong>{site.closes}</strong>.</p>}
+        ? <p>The consultation ran from <strong><OpensAt /></strong> to <strong><ClosesAt /></strong>, and has now closed.</p>
+        : <p>Consultation opens <strong><OpensAt /></strong> and closes <strong><ClosesAt /></strong>.</p>}
     </div>
   );
 }

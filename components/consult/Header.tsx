@@ -4,7 +4,8 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ButtonLink } from '@/components/ds/Button';
 import { Icon } from '@/components/ds/Icon';
-import { HOLDING, isClosed, location, site } from '@/content/site.config';
+import { ClosesAt, LocationLine } from '@/components/consult/Sections';
+import { HOLDING, isClosed, site } from '@/content/site.config';
 import { NAV } from '@/content/nav';
 
 
@@ -37,8 +38,8 @@ export function ConsultHeader() {
       <div style={{ background: 'var(--gl-mint-500)' }}>
         <div className="wrap" style={{ minHeight: 28, display: 'flex', alignItems: 'center', fontSize: 12, color: 'var(--gl-forest-900)', gap: 8 }}>
           {HOLDING
-            ? <><Icon name="map-pin" size={13} />{location}</>
-            : <><Icon name="calendar" size={13} /><strong style={{ fontWeight: 700 }}>{closed ? 'This consultation has now closed' : `Consultation open until ${site.closes.replace(/^midnight \w+ /, 'midnight, ')}`}</strong></>}
+            ? <><Icon name="map-pin" size={13} /><LocationLine /></>
+            : <><Icon name="calendar" size={13} /><strong style={{ fontWeight: 700 }}>{closed ? 'This consultation has now closed' : <>Consultation open until {site.closes ? site.closes.replace(/^midnight \w+ /, 'midnight, ') : <ClosesAt />}</>}</strong></>}
         </div>
       </div>
     </header>
