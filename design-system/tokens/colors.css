@@ -1,0 +1,60 @@
+:root{
+/* Brand — sampled from supplied artwork */
+--gl-forest-900:#003b30;/* site header, sections, footer */
+--gl-forest-800:#0b4a3d;
+--gl-forest-700:#1b5e4f;
+--gl-forest-600:#2f7364;
+--gl-green-700:#2d7528;/* green text on white (AA) */
+--gl-green-600:#3c9136;/* hover */
+--gl-green-500:#49a942;/* logo green */
+--gl-green-300:#9fd39a;
+--gl-green-100:#e4f2e2;
+--gl-green-50:#f2f8f1;
+--gl-mint-500:#83c7aa;/* accent headings on forest, breadcrumb, register panel */
+--gl-mint-100:#dcefe6;
+--gl-slate-600:#5b6770;/* My Gleeson panel, secondary buttons on forest */
+--gl-mist-100:#e6ebea;/* inactive tabs, pledge band */
+--gl-mist-200:#d3dedb;/* accordion dividers */
+/* Neutrals — warm stone */
+--gl-white:#ffffff;
+--gl-stone-50:#f7f6f2;
+--gl-stone-100:#efede7;
+--gl-stone-200:#e2dfd7;
+--gl-stone-300:#cbc7bd;
+--gl-stone-500:#8a867d;
+--gl-stone-700:#55524c;
+--gl-stone-900:#22211f;
+/* Semantic base */
+--gl-red-600:#c0392b;--gl-red-50:#fbecea;
+--gl-amber-500:#e3a008;--gl-amber-50:#fdf6e3;
+--gl-blue-600:#1f6aa5;--gl-blue-50:#e9f2f9;
+
+/* Semantic aliases */
+--brand-primary:var(--gl-forest-900);
+--brand-accent:var(--gl-green-500);
+--surface-page:var(--gl-white);
+--surface-muted:var(--gl-stone-50);
+--surface-sunken:var(--gl-stone-100);
+--surface-card:var(--gl-white);
+--surface-inverse:var(--gl-forest-900);
+--surface-accent-soft:var(--gl-green-50);
+--text-heading:var(--gl-forest-900);
+--text-body:var(--gl-stone-900);
+--text-muted:var(--gl-stone-700);
+--text-subtle:var(--gl-stone-500);
+--text-on-inverse:var(--gl-white);
+--text-link:var(--gl-green-700);
+--text-accent:var(--gl-green-700);
+--text-accent-on-inverse:var(--gl-mint-500);
+--surface-mist:var(--gl-mist-100);
+--surface-slate:var(--gl-slate-600);
+--surface-mint:var(--gl-mint-500);
+--border-divider:var(--gl-mist-200);
+--border-default:var(--gl-stone-200);
+--border-strong:var(--gl-stone-300);
+--border-focus:var(--gl-green-500);
+--status-success:var(--gl-green-700);--status-success-bg:var(--gl-green-100);
+--status-error:var(--gl-red-600);--status-error-bg:#fbecea;
+--status-warning:#9a6a00;--status-warning-bg:var(--gl-amber-50);
+--status-info:var(--gl-blue-600);--status-info-bg:var(--gl-blue-50);
+}
